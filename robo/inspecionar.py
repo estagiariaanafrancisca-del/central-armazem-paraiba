@@ -3,7 +3,7 @@ from playwright.sync_api import sync_playwright
 from collections import Counter
 import hashlib
 
-URL = "https://www.cartoriosmaranhao.com.br/edital-eletronico/334a543c-3b37-416f-a9fe-8d76d7817061"
+URL = "https://www.cartoriosmaranhao.com.br/edital-eletronico/85f21b56-0011-4254-a34a-d0af727d2f49"
 
 with sync_playwright() as p:
     navegador = p.chromium.launch(headless=True)
