@@ -1,107 +1,98 @@
 
-from urllib.request import Request, urlopen
+from playwright.sync_api import sync_playwright
 from urllib.parse import urljoin
-from html.parser import HTMLParser
 import re
 
 URL = "https://www.cartoriosmaranhao.com.br/edital-eletronico"
 
 
-class LeitorHTML(HTMLParser):
-    def __init__(self):
-        super().__init__()
-        self.links = []
-        self.textos = []
-
-    def handle_starttag(self, tag, attrs):
-        atributos = dict(attrs)
-
-        if tag == "a" and atributos.get("href"):
-            self.links.append(atributos["href"])
-
-    def handle_data(self, data):
-        texto = data.strip()
-        if texto:
-            self.textos.append(texto)
-
-
-def acessar_pagina(endereco):
-    requisicao = Request(
-        endereco,
-        headers={"User-Agent": "Mozilla/5.0"}
-    )
-
-    with urlopen(requisicao, timeout=30) as resposta:
-        return resposta.read().decode("utf-8", errors="replace")
-
-
-def consultar_robo():
+def executar_robo():
     print("====================================")
-    print(" ROBÔ LEITOR DE EDITAIS")
-    print(" CARTÓRIOS MARANHÃO")
+    print(" ROBÔ COLETOR DE EDITAIS")
+    print(" LEITURA COM NAVEGADOR")
     print("====================================")
 
-    try:
-        html = acessar_pagina(URL)
-        leitor = LeitorHTML()
-        leitor.feed(html)
+    with sync_playwright() as p:
+        navegador = p.chromium.launch(headless=True)
 
-        edicoes = []
+        pagina = navegador.new_page()
+        pagina.set_default_timeout(30000)
 
-        for link in leitor.links:
-            endereco = urljoin(URL, link)
+        try:
+            print("\nAcessando o portal...")
 
-            if re.search(
-                r"/edital-eletronico/[a-f0-9-]{30,}",
-                endereco,
-                re.IGNORECASE
-            ):
-                if endereco not in edicoes:
-                    edicoes.append(endereco)
+            pagina.goto(URL, wait_until="domcontentloaded")
+            pagina.locator("body").wait_for()
 
-        print("Edições encontradas:", len(edicoes))
+            pagina.wait_for_timeout(5000)
 
-        for numero, endereco in enumerate(edicoes, start=1):
-            print("\n====================================")
-            print("LENDO EDIÇÃO", numero)
-            print("====================================")
-            print("Endereço:", endereco)
+            print("Portal aberto:", pagina.title())
 
-            try:
-                conteudo = acessar_pagina(endereco)
+            links = pagina.locator("a").evaluate_all(
+                "(elementos) => elementos.map(a => a.href).filter(Boolean)"
+            )
 
-                pagina = LeitorHTML()
-                pagina.feed(conteudo)
+            edicoes = []
 
-                texto = " ".join(pagina.textos)
+            for link in links:
+                if re.search(
+                    r"/edital-eletronico/[a-f0-9-]{30,}",
+                    link,
+                    re.IGNORECASE
+                ):
+                    if link not in edicoes:
+                        edicoes.append(link)
 
-                print("\nTEXTO IDENTIFICADO:")
-                print(texto[:5000] if texto else "Nenhum texto identificado.")
+            print("\nEdições encontradas:", len(edicoes))
 
-                pdfs = []
+            for numero, endereco in enumerate(edicoes, start=1):
+                print("\n====================================")
+                print("EDIÇÃO", numero)
+                print("====================================")
 
-                for link in pagina.links:
-                    link_completo = urljoin(endereco, link)
+                try:
+                    pagina.goto(
+                        endereco,
+                        wait_until="domcontentloaded"
+                    )
 
-                    if ".pdf" in link_completo.lower():
-                        if link_completo not in pdfs:
-                            pdfs.append(link_completo)
+                    pagina.wait_for_timeout(4000)
 
-                print("\nPDFs encontrados:", len(pdfs))
+                    print("Título:", pagina.title())
 
-                for pdf in pdfs:
-                    print("PDF:", pdf)
+                    texto = pagina.locator("body").inner_text()
 
-            except Exception as erro:
-                print("Erro ao ler esta edição:", erro)
+                    print("\nCONTEÚDO VISÍVEL:")
+                    print(texto[:4000])
 
-        print("\n====================================")
-        print("LEITURA CONCLUÍDA")
-        print("====================================")
+                    links_pdf = pagina.locator("a").evaluate_all(
+                        """elementos => elementos.map(a => ({
+                            texto: a.innerText,
+                            endereco: a.href
+                        }))"""
+                    )
 
-    except Exception as erro:
-        print("Erro ao acessar o portal:", erro)
+                    encontrados = []
+
+                    for item in links_pdf:
+                        link = item["endereco"]
+
+                        if ".pdf" in link.lower():
+                            encontrados.append(link)
+
+                    print("\nPDFs encontrados:", len(encontrados))
+
+                    for pdf in encontrados:
+                        print("PDF:", pdf)
+
+                except Exception as erro:
+                    print("Erro nesta edição:", erro)
+
+            print("\nTESTE FINALIZADO")
+
+        finally:
+            navegador.close()
 
 
 if __name__ == "__main__":
-    consultar_robo()
+    executar_robo()
