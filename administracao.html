@@ -1,0 +1,402 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Administração | Central Armazém Paraíba</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f4f4;
+    color: #333;
+}
+
+header {
+    background: #c90018;
+    color: white;
+    padding: 18px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-area img {
+    width: 55px;
+    height: 55px;
+    background: white;
+    border-radius: 8px;
+    object-fit: contain;
+}
+
+header h1 {
+    font-size: 21px;
+}
+
+header p {
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+.voltar {
+    background: #ffd21a;
+    color: #333;
+    text-decoration: none;
+    padding: 11px 18px;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.container {
+    max-width: 1400px;
+    margin: auto;
+    padding: 30px;
+}
+
+.titulo {
+    margin-bottom: 25px;
+}
+
+.titulo h2 {
+    color: #c90018;
+    font-size: 27px;
+}
+
+.titulo p {
+    color: #777;
+    margin-top: 7px;
+}
+
+.aviso {
+    background: #fff4cc;
+    border-left: 4px solid #e5b500;
+    padding: 13px;
+    border-radius: 5px;
+    margin-bottom: 22px;
+    font-size: 13px;
+}
+
+.grade {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.card {
+    background: white;
+    padding: 23px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px #00000012;
+    border-top: 4px solid #c90018;
+}
+
+.card h3 {
+    color: #c90018;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #777;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 16px;
+}
+
+.botao {
+    background: #c90018;
+    color: white;
+    border: none;
+    padding: 11px 16px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.botao:hover {
+    background: #a80014;
+}
+
+.painel {
+    background: white;
+    padding: 24px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px #00000012;
+    margin-bottom: 25px;
+}
+
+.painel h3 {
+    color: #c90018;
+    margin-bottom: 20px;
+}
+
+.linha-config {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 17px 0;
+    border-bottom: 1px solid #eee;
+    flex-wrap: wrap;
+}
+
+.linha-config:last-child {
+    border-bottom: none;
+}
+
+.linha-config strong {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.linha-config small {
+    color: #777;
+}
+
+.etiqueta {
+    background: #fff0b3;
+    color: #806000;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.etiqueta.verde {
+    background: #d9f5e5;
+    color: #167443;
+}
+
+.tabela-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 600px;
+    border-collapse: collapse;
+}
+
+th {
+    background: #c90018;
+    color: white;
+    padding: 14px;
+    text-align: left;
+}
+
+td {
+    padding: 14px;
+    border-bottom: 1px solid #eee;
+}
+
+footer {
+    text-align: center;
+    padding: 22px;
+    color: #777;
+    font-size: 13px;
+}
+
+@media (max-width: 850px) {
+    .grade {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .grade {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        padding: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo-area">
+        <img src="https://blog.armazempb.com.br/wp-content/uploads/2022/09/LOGO-ARMAZEM-300x300.png" alt="Logo Armazém Paraíba">
+        <div>
+            <h1>Central Armazém Paraíba</h1>
+            <p>Sistema Interno</p>
+        </div>
+    </div>
+
+    <a href="painel.html" class="voltar">← Voltar ao painel</a>
+</header>
+
+<main class="container">
+
+    <div class="titulo">
+        <h2>Administração do Sistema</h2>
+        <p>Gerencie as configurações e os controles gerais da plataforma.</p>
+    </div>
+
+    <div class="aviso">
+        Esta interface é demonstrativa. As configurações e permissões reais
+        serão implementadas com autenticação e banco de dados.
+    </div>
+
+    <section class="grade">
+
+        <div class="card">
+            <h3>Funcionários</h3>
+            <p>Consulte e gerencie os cadastros dos funcionários.</p>
+            <button class="botao" onclick="abrirPagina('funcionarios.html')">
+                Gerenciar funcionários
+            </button>
+        </div>
+
+        <div class="card">
+            <h3>Perfis e permissões</h3>
+            <p>Defina quais áreas cada perfil poderá acessar.</p>
+            <button class="botao" onclick="mostrarAviso('Perfis e permissões')">
+                Configurar permissões
+            </button>
+        </div>
+
+        <div class="card">
+            <h3>Setores</h3>
+            <p>Gerencie os setores que utilizarão o sistema.</p>
+            <button class="botao" onclick="mostrarAviso('Setores')">
+                Gerenciar setores
+            </button>
+        </div>
+
+        <div class="card">
+            <h3>Configurações gerais</h3>
+            <p>Personalize as informações e preferências da plataforma.</p>
+            <button class="botao" onclick="mostrarAviso('Configurações gerais')">
+                Abrir configurações
+            </button>
+        </div>
+
+        <div class="card">
+            <h3>Segurança</h3>
+            <p>Consulte as opções de proteção e controle de acesso.</p>
+            <button class="botao" onclick="mostrarAviso('Segurança')">
+                Configurar segurança
+            </button>
+        </div>
+
+        <div class="card">
+            <h3>Relatórios</h3>
+            <p>Acompanhe os resultados e indicadores do sistema.</p>
+            <button class="botao" onclick="abrirPagina('relatorios.html')">
+                Consultar relatórios
+            </button>
+        </div>
+
+    </section>
+
+    <section class="painel">
+        <h3>Perfis de acesso planejados</h3>
+
+        <div class="linha-config">
+            <div>
+                <strong>Administrador</strong>
+                <small>Acesso total e gerenciamento das configurações.</small>
+            </div>
+            <span class="etiqueta">Acesso total</span>
+        </div>
+
+        <div class="linha-config">
+            <div>
+                <strong>Gerente</strong>
+                <small>Monitoramento, SAC e consulta de relatórios.</small>
+            </div>
+            <span class="etiqueta">Acesso gerencial</span>
+        </div>
+
+        <div class="linha-config">
+            <div>
+                <strong>Funcionário</strong>
+                <small>Acesso somente às ferramentas autorizadas.</small>
+            </div>
+            <span class="etiqueta verde">Acesso limitado</span>
+        </div>
+    </section>
+
+    <section class="painel">
+        <h3>Histórico de atividades</h3>
+
+        <div class="tabela-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Atividade</th>
+                        <th>Usuário</th>
+                        <th>Data</th>
+                        <th>Resultado</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Acesso ao painel</td>
+                        <td>Administrador Exemplo</td>
+                        <td>24/12/2026</td>
+                        <td><span class="etiqueta verde">Demonstrativo</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>Consulta de relatórios</td>
+                        <td>Gerente Exemplo</td>
+                        <td>23/12/2026</td>
+                        <td><span class="etiqueta verde">Demonstrativo</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>Consulta de funcionários</td>
+                        <td>Administrador Exemplo</td>
+                        <td>22/12/2026</td>
+                        <td><span class="etiqueta verde">Demonstrativo</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    Central Armazém Paraíba — Sistema Interno
+</footer>
+
+<script>
+function abrirPagina(pagina) {
+    window.location.href = pagina;
+}
+
+function mostrarAviso(nome) {
+    alert(
+        nome + " ainda será implementado.\n\n" +
+        EstaFuncionalidade()
+    );
+}
+
+function EstaFuncionalidade() {
+    return "Esta etapa será conectada ao sistema na próxima fase.";
+}
+</script>
+
+</body>
+</html>
