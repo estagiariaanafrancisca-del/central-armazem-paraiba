@@ -1,0 +1,630 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Funcionários | Central Armazém Paraíba</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f4f4;
+    color: #333;
+}
+
+header {
+    background: #c90018;
+    color: white;
+    padding: 18px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-area img {
+    width: 55px;
+    height: 55px;
+    background: white;
+    border-radius: 8px;
+    object-fit: contain;
+}
+
+header h1 {
+    font-size: 21px;
+}
+
+header p {
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+.voltar {
+    background: #ffd21a;
+    color: #333;
+    text-decoration: none;
+    padding: 11px 18px;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.container {
+    max-width: 1400px;
+    margin: auto;
+    padding: 30px;
+}
+
+.titulo {
+    margin-bottom: 25px;
+}
+
+.titulo h2 {
+    color: #c90018;
+    font-size: 27px;
+}
+
+.titulo p {
+    color: #777;
+    margin-top: 7px;
+}
+
+.aviso {
+    background: #fff4cc;
+    border-left: 4px solid #e5b500;
+    padding: 13px;
+    border-radius: 5px;
+    margin-bottom: 22px;
+    font-size: 13px;
+}
+
+.indicadores {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px #00000012;
+    border-left: 5px solid #c90018;
+}
+
+.card h3 {
+    font-size: 14px;
+    color: #777;
+    margin-bottom: 12px;
+}
+
+.numero {
+    font-size: 30px;
+    font-weight: bold;
+    color: #c90018;
+}
+
+.card.verde {
+    border-left-color: #20965b;
+}
+
+.card.verde .numero {
+    color: #20965b;
+}
+
+.card.amarelo {
+    border-left-color: #e5b500;
+}
+
+.card.amarelo .numero {
+    color: #b38b00;
+}
+
+.painel {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px #00000012;
+    margin-bottom: 25px;
+}
+
+.painel h3 {
+    color: #c90018;
+    margin-bottom: 20px;
+}
+
+.formulario {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.campo label {
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.campo input,
+.campo select {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    width: 100%;
+    background: white;
+}
+
+.campo.completo {
+    grid-column: 1 / -1;
+}
+
+.botao {
+    background: #c90018;
+    color: white;
+    border: none;
+    padding: 13px 22px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.botao:hover {
+    background: #a80014;
+}
+
+.botao-secundario {
+    background: #777;
+    color: white;
+    border: none;
+    padding: 9px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.botao-excluir {
+    background: #ffe0e0;
+    color: #b00000;
+    border: none;
+    padding: 9px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.acoes {
+    display: flex;
+    gap: 8px;
+}
+
+.filtros {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.filtros input,
+.filtros select {
+    padding: 11px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.tabela-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 750px;
+    border-collapse: collapse;
+}
+
+th {
+    background: #c90018;
+    color: white;
+    padding: 14px;
+    text-align: left;
+}
+
+td {
+    padding: 13px;
+    border-bottom: 1px solid #eee;
+}
+
+tr:hover {
+    background: #fff9e6;
+}
+
+.perfil {
+    background: #fff0b3;
+    color: #806000;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.ativo {
+    background: #d9f5e5;
+    color: #167443;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.vazio {
+    text-align: center;
+    padding: 25px;
+    color: #777;
+}
+
+footer {
+    text-align: center;
+    padding: 22px;
+    color: #777;
+    font-size: 13px;
+}
+
+@media (max-width: 750px) {
+    .indicadores {
+        grid-template-columns: 1fr;
+    }
+
+    .formulario {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        padding: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo-area">
+        <img src="https://blog.armazempb.com.br/wp-content/uploads/2022/09/LOGO-ARMAZEM-300x300.png" alt="Logo Armazém Paraíba">
+        <div>
+            <h1>Central Armazém Paraíba</h1>
+            <p>Sistema Interno</p>
+        </div>
+    </div>
+
+    <a href="painel.html" class="voltar">← Voltar ao painel</a>
+</header>
+
+<main class="container">
+
+    <div class="titulo">
+        <h2>Cadastro de Funcionários</h2>
+        <p>Gerencie os funcionários e seus níveis de acesso.</p>
+    </div>
+
+    <div class="aviso">
+        Esta é uma demonstração da interface. Os cadastros ainda não são
+        armazenados permanentemente e não criam contas de acesso.
+    </div>
+
+    <section class="indicadores">
+        <div class="card">
+            <h3>Total de funcionários</h3>
+            <div class="numero" id="total">3</div>
+        </div>
+
+        <div class="card verde">
+            <h3>Funcionários ativos</h3>
+            <div class="numero" id="ativos">3</div>
+        </div>
+
+        <div class="card amarelo">
+            <h3>Administradores</h3>
+            <div class="numero" id="administradores">1</div>
+        </div>
+    </section>
+
+    <section class="painel">
+        <h3 id="tituloFormulario">Cadastrar funcionário</h3>
+
+        <form id="formulario" class="formulario">
+
+            <div class="campo">
+                <label for="nome">Nome completo</label>
+                <input type="text" id="nome" required placeholder="Digite o nome">
+            </div>
+
+            <div class="campo">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" required placeholder="funcionario@email.com">
+            </div>
+
+            <div class="campo">
+                <label for="setor">Setor</label>
+                <select id="setor" required>
+                    <option value="">Selecione o setor</option>
+                    <option>Administrativo</option>
+                    <option>Atendimento</option>
+                    <option>Comercial</option>
+                    <option>Financeiro</option>
+                    <option>Recursos Humanos</option>
+                    <option>TI</option>
+                    <option>Vendas</option>
+                    <option>Outro</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="cargo">Cargo</label>
+                <input type="text" id="cargo" required placeholder="Digite o cargo">
+            </div>
+
+            <div class="campo">
+                <label for="perfil">Perfil de acesso</label>
+                <select id="perfil" required>
+                    <option value="">Selecione o perfil</option>
+                    <option>Administrador</option>
+                    <option>Gerente</option>
+                    <option>Funcionário</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="situacao">Situação</label>
+                <select id="situacao" required>
+                    <option>Ativo</option>
+                    <option>Inativo</option>
+                </select>
+            </div>
+
+            <div class="campo completo">
+                <button type="submit" class="botao" id="botaoSalvar">
+                    Cadastrar funcionário
+                </button>
+            </div>
+
+        </form>
+    </section>
+
+    <section class="painel">
+        <h3>Funcionários cadastrados</h3>
+
+        <div class="filtros">
+            <input type="text" id="pesquisa" placeholder="Pesquisar por nome ou e-mail">
+
+            <select id="filtroPerfil">
+                <option value="">Todos os perfis</option>
+                <option>Administrador</option>
+                <option>Gerente</option>
+                <option>Funcionário</option>
+            </select>
+        </div>
+
+        <div class="tabela-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nome</th>
+                        <th>E-mail</th>
+                        <th>Setor</th>
+                        <th>Perfil</th>
+                        <th>Situação</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+
+                <tbody id="listaFuncionarios"></tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    Central Armazém Paraíba — Sistema Interno
+</footer>
+
+<script>
+let funcionarios = [
+    {
+        nome: "Administrador Exemplo",
+        email: "admin@exemplo.com",
+        setor: "Administrativo",
+        cargo: "Administrador",
+        perfil: "Administrador",
+        situacao: "Ativo"
+    },
+    {
+        nome: "Maria Exemplo",
+        email: "maria@exemplo.com",
+        setor: "Atendimento",
+        cargo: "Atendente",
+        perfil: "Funcionário",
+        situacao: "Ativo"
+    },
+    {
+        nome: "João Exemplo",
+        email: "joao@exemplo.com",
+        setor: "Comercial",
+        cargo: "Gerente",
+        perfil: "Gerente",
+        situacao: "Ativo"
+    }
+];
+
+let indiceEdicao = null;
+
+const formulario = document.getElementById("formulario");
+const lista = document.getElementById("listaFuncionarios");
+
+function atualizarIndicadores() {
+    document.getElementById("total").textContent = funcionarios.length;
+
+    document.getElementById("ativos").textContent =
+        funcionarios.filter(f => f.situacao === "Ativo").length;
+
+    document.getElementById("administradores").textContent =
+        funcionarios.filter(f => f.perfil === "Administrador").length;
+}
+
+function mostrarFuncionarios() {
+    const busca = document.getElementById("pesquisa").value.toLowerCase();
+    const perfilFiltro = document.getElementById("filtroPerfil").value;
+
+    lista.innerHTML = "";
+
+    const filtrados = funcionarios
+        .map((f, i) => ({ ...f, indice: i }))
+        .filter(f => {
+            const correspondeBusca =
+                f.nome.toLowerCase().includes(busca) ||
+                f.email.toLowerCase().includes(busca);
+
+            const correspondePerfil =
+                perfilFiltro === "" || f.perfil === perfilFiltro;
+
+            return correspondeBusca && correspondePerfil;
+        });
+
+    if (filtrados.length === 0) {
+        lista.innerHTML =
+            '<tr><td colspan="6" class="vazio">Nenhum funcionário encontrado.</td></tr>';
+    }
+
+    filtrados.forEach(f => {
+        const linha = document.createElement("tr");
+
+        const dados = [
+            f.nome,
+            f.email,
+            f.setor,
+            f.perfil,
+            f.situacao
+        ];
+
+        dados.forEach((valor, indice) => {
+            const celula = document.createElement("td");
+
+            if (indice === 3) {
+                const etiqueta = document.createElement("span");
+                etiqueta.className = "perfil";
+                etiqueta.textContent = valor;
+                celula.appendChild(etiqueta);
+            } else if (indice === 4) {
+                const etiqueta = document.createElement("span");
+                etiqueta.className = "ativo";
+                etiqueta.textContent = valor;
+                celula.appendChild(etiqueta);
+            } else {
+                celula.textContent = valor;
+            }
+
+            linha.appendChild(celula);
+        });
+
+        const acoes = document.createElement("td");
+        const grupo = document.createElement("div");
+        grupo.className = "acoes";
+
+        const editar = document.createElement("button");
+        editar.className = "botao-secundario";
+        editar.textContent = "Editar";
+        editar.onclick = () => editarFuncionario(f.indice);
+
+        const excluir = document.createElement("button");
+        excluir.className = "botao-excluir";
+        excluir.textContent = "Excluir";
+        excluir.onclick = () => excluirFuncionario(f.indice);
+
+        grupo.append(editar, excluir);
+        acoes.appendChild(grupo);
+        linha.appendChild(acoes);
+        lista.appendChild(linha);
+    });
+
+    atualizarIndicadores();
+}
+
+formulario.addEventListener("submit", function(evento) {
+    evento.preventDefault();
+
+    const funcionario = {
+        nome: document.getElementById("nome").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        setor: document.getElementById("setor").value,
+        cargo: document.getElementById("cargo").value.trim(),
+        perfil: document.getElementById("perfil").value,
+        situacao: document.getElementById("situacao").value
+    };
+
+    if (indiceEdicao === null) {
+        funcionarios.push(funcionario);
+    } else {
+        funcionarios[indiceEdicao] = funcionario;
+        indiceEdicao = null;
+    }
+
+    formulario.reset();
+    document.getElementById("tituloFormulario").textContent =
+        "Cadastrar funcionário";
+    document.getElementById("botaoSalvar").textContent =
+        "Cadastrar funcionário";
+
+    mostrarFuncionarios();
+    alert("Registro atualizado nesta demonstração.");
+});
+
+function editarFuncionario(indice) {
+    const f = funcionarios[indice];
+
+    document.getElementById("nome").value = f.nome;
+    document.getElementById("email").value = f.email;
+    document.getElementById("setor").value = f.setor;
+    document.getElementById("cargo").value = f.cargo;
+    document.getElementById("perfil").value = f.perfil;
+    document.getElementById("situacao").value = f.situacao;
+
+    indiceEdicao = indice;
+
+    document.getElementById("tituloFormulario").textContent =
+        "Editar funcionário";
+    document.getElementById("botaoSalvar").textContent =
+        "Salvar alterações";
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function excluirFuncionario(indice) {
+    if (confirm("Deseja excluir este registro demonstrativo?")) {
+        funcionarios.splice(indice, 1);
+        mostrarFuncionarios();
+    }
+}
+
+document.getElementById("pesquisa").addEventListener("input", mostrarFuncionarios);
+document.getElementById("filtroPerfil").addEventListener("change", mostrarFuncionarios);
+
+mostrarFuncionarios();
+</script>
+
+</body>
+</html>
