@@ -2,155 +2,163 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Central Armazém Paraíba</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Central de Leitura dos Editais - Armazém Paraíba</title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
 
-        body {
-            background: #f4f4f4;
-            color: #292929;
-        }
+body {
+    background: #f4f4f4;
+    color: #292929;
+}
 
-        header {
-            background: #c90018;
-            color: white;
-            padding: 20px 35px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
+header {
+    background: #c90018;
+    color: white;
+    padding: 20px 35px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
 
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
 
-        .logo img {
-            width: 65px;
-            height: 65px;
-            object-fit: contain;
-            background: white;
-            border-radius: 50%;
-        }
+.logo img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+    background: white;
+    border-radius: 50%;
+}
 
-        .logo h2 {
-            font-size: 19px;
-        }
+.logo h2 {
+    font-size: 19px;
+}
 
-        .logo p {
-            color: #ffdf54;
-            font-size: 12px;
-            margin-top: 5px;
-        }
+.logo p {
+    color: #ffdf54;
+    font-size: 12px;
+    margin-top: 5px;
+}
 
-        .acesso {
-            background: #ffd21a;
-            color: #292929;
-            padding: 11px 20px;
-            border-radius: 7px;
-            text-decoration: none;
-            font-weight: bold;
-        }
+.acesso {
+    background: #ffd21a;
+    color: #292929;
+    padding: 12px 20px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: bold;
+}
 
-        .banner {
-            background: #ffd21a;
-            padding: 45px 35px;
-        }
+.acesso:hover {
+    background: #ffe477;
+}
 
-        .banner h1 {
-            font-size: 30px;
-            margin-bottom: 12px;
-        }
+.banner {
+    background: #ffd21a;
+    padding: 50px 35px;
+}
 
-        .banner p {
-            font-size: 15px;
-        }
+.banner h1 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
 
-        main {
-            padding: 30px 35px;
-        }
+.banner p {
+    font-size: 16px;
+    line-height: 1.6;
+}
 
-        .titulo {
-            margin-bottom: 20px;
-            font-size: 21px;
-        }
+main {
+    padding: 35px;
+}
 
-        .painel {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-        }
+.titulo {
+    margin-bottom: 22px;
+    font-size: 22px;
+}
 
-        .card {
-            background: white;
-            padding: 25px;
-            border-radius: 12px;
-            border-top: 5px solid #c90018;
-            box-shadow: 0 3px 12px #00000010;
-        }
+.painel {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
 
-        .card h3 {
-            margin-bottom: 12px;
-        }
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    border-top: 5px solid #c90018;
+    box-shadow: 0 3px 12px #00000010;
+}
 
-        .card p {
-            color: #777;
-            font-size: 14px;
-            margin-bottom: 18px;
-        }
+.card h3 {
+    margin-bottom: 12px;
+    color: #c90018;
+}
 
-        .card button {
-            background: #c90018;
-            color: white;
-            border: none;
-            padding: 11px 17px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-weight: bold;
-        }
+.card p {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
 
-        .card button:hover {
-            background: #990014;
-        }
+.card a {
+    display: inline-block;
+    background: #c90018;
+    color: white;
+    text-decoration: none;
+    padding: 11px 17px;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 14px;
+}
 
-        footer {
-            background: #292929;
-            color: white;
-            text-align: center;
-            padding: 20px;
-            margin-top: 40px;
-            font-size: 12px;
-        }
+.card a:hover {
+    background: #990014;
+}
 
-        @media (max-width: 700px) {
-            header {
-                padding: 15px;
-                flex-wrap: wrap;
-                gap: 15px;
-            }
+footer {
+    background: #292929;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+    font-size: 12px;
+}
 
-            .banner, main {
-                padding: 25px 18px;
-            }
+@media (max-width: 700px) {
+    header {
+        padding: 15px;
+    }
 
-            .painel {
-                grid-template-columns: 1fr;
-            }
+    .banner, main {
+        padding: 25px 18px;
+    }
 
-            .banner h1 {
-                font-size: 24px;
-            }
-        }
-    </style>
+    .painel {
+        grid-template-columns: 1fr;
+    }
+
+    .banner h1 {
+        font-size: 24px;
+    }
+}
+</style>
 </head>
 
 <body>
@@ -162,57 +170,62 @@
 
         <div>
             <h2>ARMAZÉM PARAÍBA</h2>
-            <p>Sistema Interno</p>
+            <p>CENTRAL DE LEITURA DOS EDITAIS</p>
         </div>
     </div>
 
-    <a href="#" class="acesso">Área do Funcionário</a>
+    <a href="login.html" class="acesso">Área do Funcionário</a>
 </header>
 
 <section class="banner">
-    <h1>Bem-vindo à Central Interna!</h1>
+    <h1>BEM-VINDO À CENTRAL DE LEITURA DOS EDITAIS</h1>
+
     <p>
-        Plataforma de atendimento, monitoramento
-        e gestão interna do Armazém Paraíba.
+        Plataforma de leitura, monitoramento e revisão dos editais.
+        Consulte documentos, acompanhe publicações e organize as informações
+        importantes em um só lugar.
     </p>
 </section>
 
 <main>
-    <h2 class="titulo">Central de Serviços</h2>
+    <h2 class="titulo">Central de Editais</h2>
 
     <section class="painel">
 
         <div class="card">
-            <h3>📞 SAC</h3>
-            <p>Central de atendimento e acompanhamento de solicitações.</p>
-            <button onclick="alert('Módulo SAC em desenvolvimento!')">
-                Acessar SAC
-            </button>
+            <h3>📚 Leitura e Atendimento</h3>
+            <p>
+                Acesse a área de atendimento e consulte as solicitações
+                relacionadas aos editais.
+            </p>
+            <a href="sac.html">Acessar área</a>
         </div>
 
         <div class="card">
-            <h3>📊 Monitoramento</h3>
-            <p>Acompanhe indicadores e atividades do sistema.</p>
-            <button onclick="alert('Monitoramento em desenvolvimento!')">
-                Acessar painel
-            </button>
+            <h3>🔎 Monitoramento de Editais</h3>
+            <p>
+                Acompanhe publicações, movimentações e informações
+                importantes dos editais.
+            </p>
+            <a href="monitoramento.html">Acessar monitoramento</a>
         </div>
 
         <div class="card">
-            <h3>📋 Relatórios</h3>
-            <p>Área de consultas e relatórios administrativos.</p>
-            <button onclick="alert('Relatórios em desenvolvimento!')">
-                Consultar
-            </button>
+            <h3>📝 Revisão e Relatórios</h3>
+            <p>
+                Consulte a área de relatórios e acompanhe as informações
+                organizadas para revisão.
+            </p>
+            <a href="relatorios.html">Acessar relatórios</a>
         </div>
 
     </section>
 </main>
 
 <footer>
-    Sistema Interno Armazém Paraíba © 2026
+    Armazém Paraíba © 2026 - Central de Leitura dos Editais
     <br><br>
-    Ambiente exclusivo para funcionários.
+    Plataforma de leitura, monitoramento e revisão dos editais.
 </footer>
 
 </body>
