@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fontes de Publicações</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f4f4;
+    color: #292929;
+}
+
+header {
+    background: #c90018;
+    color: white;
+    padding: 22px 30px;
+}
+
+header h1 {
+    font-size: 23px;
+    margin-bottom: 6px;
+}
+
+header p {
+    font-size: 13px;
+    color: #ffe4e4;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.voltar {
+    display: inline-block;
+    margin-bottom: 22px;
+    color: #c90018;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.introducao {
+    margin-bottom: 25px;
+}
+
+.introducao h2 {
+    font-size: 22px;
+    margin-bottom: 9px;
+}
+
+.introducao p {
+    color: #777;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.fontes {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #0000000d;
+    border-left: 5px solid #c90018;
+}
+
+.icone {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    color: #c90018;
+    margin-bottom: 10px;
+    font-size: 18px;
+}
+
+.card p {
+    color: #666;
+    font-size: 13px;
+    line-height: 1.6;
+    min-height: 42px;
+}
+
+.status {
+    display: inline-block;
+    margin: 15px 0;
+    padding: 7px 10px;
+    border-radius: 20px;
+    background: #fff3cd;
+    color: #856404;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.botao {
+    display: block;
+    text-align: center;
+    background: #c90018;
+    color: white;
+    padding: 12px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.botao:hover {
+    background: #a90014;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #888;
+    font-size: 12px;
+}
+
+@media(max-width: 650px) {
+    .fontes {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Central de Leitura dos Editais</h1>
+    <p>Fontes oficiais de publicações e documentos</p>
+</header>
+
+<main class="container">
+
+    <a class="voltar" href="painel.html">← Voltar ao painel principal</a>
+
+    <section class="introducao">
+        <h2>Fontes de Publicações</h2>
+        <p>
+            Consulte as quatro fontes utilizadas pela Central para
+            acompanhamento, leitura e revisão dos editais.
+        </p>
+    </section>
+
+    <section class="fontes">
+
+        <article class="card">
+            <div class="icone">⚖️</div>
+            <h3>Kurier</h3>
+            <p>
+                Portal de publicações jurídicas para consulta
+                e acompanhamento de publicações.
+            </p>
+            <span class="status">Integração a confirmar</span>
+            <a class="botao"
+               href="https://portaldocliente.kurierservicos.com.br/juridico/publicacoes"
+               target="_blank" rel="noopener noreferrer">
+               Acessar Kurier
+            </a>
+        </article>
+
+        <article class="card">
+            <div class="icone">📰</div>
+            <h3>Jornal O Dia</h3>
+            <p>
+                Consulta de editais publicados no portal
+                e acesso aos respectivos documentos.
+            </p>
+            <span class="status">Automação a verificar</span>
+            <a class="botao"
+               href="https://portalodia.com/editais"
+               target="_blank" rel="noopener noreferrer">
+               Acessar Jornal O Dia
+            </a>
+        </article>
+
+        <article class="card">
+            <div class="icone">🏛️</div>
+            <h3>Diário Oficial de Teresina</h3>
+            <p>
+                Consulta das edições do Diário Oficial
+                do Município de Teresina.
+            </p>
+            <span class="status">Integração a verificar</span>
+            <a class="botao"
+               href="https://dom.pmt.pi.gov.br/lista_diario.php"
+               target="_blank" rel="noopener noreferrer">
+               Acessar Diário Oficial
+            </a>
+        </article>
+
+        <article class="card">
+            <div class="icone">📜</div>
+            <h3>Cartórios Maranhão</h3>
+            <p>
+                Consulta de editais eletrônicos e últimas
+                edições publicadas pelos cartórios.
+            </p>
+            <span class="status">Automação a testar</span>
+            <a class="botao"
+               href="https://www.cartoriosmaranhao.com.br/edital-eletronico"
+               target="_blank" rel="noopener noreferrer">
+               Acessar Cartórios Maranhão
+            </a>
+        </article>
+
+    </section>
+
+</main>
+
+<footer>
+    Armazém Paraíba © 2026 - Central de Leitura dos Editais
+</footer>
+
+</body>
+</html>
