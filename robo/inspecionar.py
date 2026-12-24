@@ -12,7 +12,7 @@ def limpar_texto(texto):
 with sync_playwright() as p:
     navegador = p.chromium.launch(headless=True)
     pagina = navegador.new_page()
-    pagina.goto(URL, wait_until="networkidle", timeout=60000)
+    pagina.goto(URL, wait_until="domcontentloaded", timeout=60000)
 
     pagina.wait_for_timeout(3000)
 
