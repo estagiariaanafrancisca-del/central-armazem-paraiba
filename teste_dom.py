@@ -14,7 +14,7 @@ def testar_diario_oficial():
         resposta = requests.get(
             URL,
             headers={"User-Agent": "Mozilla/5.0"},
-            timeout=30
+            timeout=(60, 90)
         )
 
         print("Status HTTP:", resposta.status_code)
