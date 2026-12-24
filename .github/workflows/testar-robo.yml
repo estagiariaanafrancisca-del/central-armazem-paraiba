@@ -4,6 +4,9 @@ name: Testar Robo Coletor
 on:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   testar:
     runs-on: ubuntu-latest
@@ -17,7 +20,6 @@ jobs:
         with:
           python-version: "3.12"
 
-
       - name: Instalar Playwright
         run: |
           pip install playwright
@@ -26,3 +28,11 @@ jobs:
       - name: Executar robo
         run: python robo/coletor.py
 
+      - name: Salvar resultado da coleta
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: resultado-cartorios
+          path: dados_cartorios/edicoes.json
+          if-no-files-found: warn
+          retention-days: 1
