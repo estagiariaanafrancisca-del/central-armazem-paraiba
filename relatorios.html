@@ -1,0 +1,573 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Relatórios | Central Armazém Paraíba</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f4f4;
+    color: #333;
+}
+
+header {
+    background: #c90018;
+    color: white;
+    padding: 18px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-area img {
+    width: 55px;
+    height: 55px;
+    background: white;
+    border-radius: 8px;
+    object-fit: contain;
+}
+
+header h1 {
+    font-size: 21px;
+}
+
+header p {
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+.voltar {
+    background: #ffd21a;
+    color: #333;
+    text-decoration: none;
+    padding: 11px 18px;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.container {
+    max-width: 1400px;
+    margin: auto;
+    padding: 30px;
+}
+
+.titulo {
+    margin-bottom: 25px;
+}
+
+.titulo h2 {
+    color: #c90018;
+    font-size: 27px;
+}
+
+.titulo p {
+    color: #777;
+    margin-top: 7px;
+}
+
+.aviso {
+    background: #fff4cc;
+    border-left: 4px solid #e5b500;
+    padding: 13px;
+    border-radius: 5px;
+    margin-bottom: 22px;
+    font-size: 13px;
+}
+
+.acoes-topo {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+}
+
+.botao {
+    background: #c90018;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.botao:hover {
+    background: #a80014;
+}
+
+.botao-amarelo {
+    background: #ffd21a;
+    color: #333;
+}
+
+.filtros {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.campo label {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.campo input,
+.campo select {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background: white;
+    width: 100%;
+}
+
+.painel {
+    background: white;
+    padding: 24px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px #00000012;
+    margin-bottom: 25px;
+}
+
+.painel h3 {
+    color: #c90018;
+    margin-bottom: 20px;
+}
+
+.indicadores {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px #00000012;
+    border-left: 5px solid #c90018;
+}
+
+.card h3 {
+    font-size: 14px;
+    color: #777;
+    margin-bottom: 12px;
+}
+
+.numero {
+    font-size: 30px;
+    font-weight: bold;
+    color: #c90018;
+}
+
+.card.amarelo {
+    border-left-color: #e5b500;
+}
+
+.card.amarelo .numero {
+    color: #b38b00;
+}
+
+.card.verde {
+    border-left-color: #20965b;
+}
+
+.card.verde .numero {
+    color: #20965b;
+}
+
+.card.azul {
+    border-left-color: #2878c7;
+}
+
+.card.azul .numero {
+    color: #2878c7;
+}
+
+.resumo-setores {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.setor-item {
+    padding: 15px;
+    background: #fafafa;
+    border-radius: 7px;
+    border-left: 4px solid #ffd21a;
+}
+
+.setor-item strong {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.setor-item span {
+    color: #777;
+    font-size: 13px;
+}
+
+.tabela-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+}
+
+th {
+    background: #c90018;
+    color: white;
+    padding: 14px;
+    text-align: left;
+}
+
+td {
+    padding: 14px;
+    border-bottom: 1px solid #eee;
+}
+
+tr:hover {
+    background: #fff9e6;
+}
+
+.status {
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.pendente {
+    background: #fff0b3;
+    color: #806000;
+}
+
+.andamento {
+    background: #dcecff;
+    color: #185c9c;
+}
+
+.concluido {
+    background: #d9f5e5;
+    color: #167443;
+}
+
+.atrasado {
+    background: #ffe0e0;
+    color: #b00000;
+}
+
+footer {
+    text-align: center;
+    padding: 22px;
+    color: #777;
+    font-size: 13px;
+}
+
+@media (max-width: 900px) {
+    .indicadores {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .filtros {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .indicadores,
+    .filtros,
+    .resumo-setores {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        padding: 18px;
+    }
+}
+
+@media print {
+    header .voltar,
+    .acoes-topo,
+    .filtros,
+    .aviso {
+        display: none !important;
+    }
+
+    body {
+        background: white;
+    }
+
+    .container {
+        max-width: none;
+        padding: 10px;
+    }
+
+    .painel,
+    .card {
+        box-shadow: none;
+        border: 1px solid #ddd;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo-area">
+        <img src="https://blog.armazempb.com.br/wp-content/uploads/2022/09/LOGO-ARMAZEM-300x300.png" alt="Logo Armazém Paraíba">
+        <div>
+            <h1>Central Armazém Paraíba</h1>
+            <p>Sistema Interno</p>
+        </div>
+    </div>
+
+    <a href="painel.html" class="voltar">← Voltar ao painel</a>
+</header>
+
+<main class="container">
+
+    <div class="titulo">
+        <h2>Relatórios</h2>
+        <p>Consulte os resultados e acompanhe os indicadores do sistema.</p>
+    </div>
+
+    <div class="aviso">
+        Os dados desta página são demonstrativos. Os relatórios reais serão
+        alimentados após a integração com o banco de dados.
+    </div>
+
+    <div class="acoes-topo">
+        <button class="botao" onclick="gerarRelatorio()">Gerar relatório</button>
+        <button class="botao botao-amarelo" onclick="window.print()">Imprimir / Salvar PDF</button>
+    </div>
+
+    <section class="painel">
+        <h3>Filtros do relatório</h3>
+
+        <div class="filtros">
+            <div class="campo">
+                <label for="dataInicio">Data inicial</label>
+                <input type="date" id="dataInicio">
+            </div>
+
+            <div class="campo">
+                <label for="dataFim">Data final</label>
+                <input type="date" id="dataFim">
+            </div>
+
+            <div class="campo">
+                <label for="setor">Setor</label>
+                <select id="setor">
+                    <option value="">Todos os setores</option>
+                    <option>Atendimento</option>
+                    <option>Comercial</option>
+                    <option>Financeiro</option>
+                    <option>Administrativo</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="situacao">Situação</label>
+                <select id="situacao">
+                    <option value="">Todas as situações</option>
+                    <option>Pendente</option>
+                    <option>Em andamento</option>
+                    <option>Concluído</option>
+                    <option>Atrasado</option>
+                </select>
+            </div>
+        </div>
+    </section>
+
+    <section class="indicadores">
+
+        <div class="card">
+            <h3>Total de registros</h3>
+            <div class="numero" id="total">120</div>
+        </div>
+
+        <div class="card amarelo">
+            <h3>Pendentes</h3>
+            <div class="numero" id="pendentes">25</div>
+        </div>
+
+        <div class="card azul">
+            <h3>Em andamento</h3>
+            <div class="numero" id="andamento">30</div>
+        </div>
+
+        <div class="card verde">
+            <h3>Concluídos</h3>
+            <div class="numero" id="concluidos">65</div>
+        </div>
+
+    </section>
+
+    <section class="painel">
+        <h3>Resumo por setor</h3>
+
+        <div class="resumo-setores">
+            <div class="setor-item">
+                <strong>Atendimento</strong>
+                <span>42 solicitações registradas</span>
+            </div>
+
+            <div class="setor-item">
+                <strong>Comercial</strong>
+                <span>28 solicitações registradas</span>
+            </div>
+
+            <div class="setor-item">
+                <strong>Financeiro</strong>
+                <span>30 solicitações registradas</span>
+            </div>
+
+            <div class="setor-item">
+                <strong>Administrativo</strong>
+                <span>20 solicitações registradas</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="painel">
+        <h3>Detalhamento dos registros</h3>
+
+        <div class="tabela-container">
+            <table id="tabela">
+                <thead>
+                    <tr>
+                        <th>Nº</th>
+                        <th>Solicitação</th>
+                        <th>Setor</th>
+                        <th>Responsável</th>
+                        <th>Data</th>
+                        <th>Situação</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>001</td>
+                        <td>Atendimento ao cliente</td>
+                        <td>Atendimento</td>
+                        <td>Maria</td>
+                        <td>20/12/2026</td>
+                        <td><span class="status andamento">Em andamento</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>002</td>
+                        <td>Solicitação de troca</td>
+                        <td>Comercial</td>
+                        <td>João</td>
+                        <td>21/12/2026</td>
+                        <td><span class="status concluido">Concluído</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>003</td>
+                        <td>Problema na entrega</td>
+                        <td>Financeiro</td>
+                        <td>Pedro</td>
+                        <td>22/12/2026</td>
+                        <td><span class="status atrasado">Atrasado</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>004</td>
+                        <td>Solicitação interna</td>
+                        <td>Administrativo</td>
+                        <td>Ana</td>
+                        <td>23/12/2026</td>
+                        <td><span class="status pendente">Pendente</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    Central Armazém Paraíba — Sistema Interno
+</footer>
+
+<script>
+function gerarRelatorio() {
+    const inicio = document.getElementById("dataInicio").value;
+    const fim = document.getElementById("dataFim").value;
+    const setor = document.getElementById("setor").value;
+    const situacao = document.getElementById("situacao").value;
+
+    if (inicio && fim && inicio > fim) {
+        alert("A data inicial não pode ser posterior à data final.");
+        return;
+    }
+
+    const linhas = document.querySelectorAll("#tabela tbody tr");
+    let encontrados = 0;
+
+    linhas.forEach(linha => {
+        const celulas = linha.querySelectorAll("td");
+
+        const nomeSetor = celulas[2].textContent.trim();
+        const nomeSituacao = celulas[5].textContent.trim();
+
+        const correspondeSetor = !setor || nomeSetor === setor;
+        const correspondeSituacao = !situacao || nomeSituacao === situacao;
+
+        const dataPartes = celulas[4].textContent.trim().split("/");
+        const dataRegistro = `${dataPartes[2]}-${dataPartes[1]}-${dataPartes[0]}`;
+
+        const correspondeInicio = !inicio || dataRegistro >= inicio;
+        const correspondeFim = !fim || dataRegistro <= fim;
+
+        const mostrar =
+            correspondeSetor &&
+            correspondeSituacao &&
+            correspondeInicio &&
+            correspondeFim;
+
+        linha.style.display = mostrar ? "" : "none";
+
+        if (mostrar) encontrados++;
+    });
+
+    alert(
+        "Filtro aplicado na demonstração.\n" +
+        "Registros encontrados: " + encontrados
+    );
+}
+</script>
+
+</body>
+</html>
