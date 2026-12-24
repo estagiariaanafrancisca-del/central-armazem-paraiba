@@ -1,0 +1,442 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAC - Armazém Paraíba</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f4f4;
+    color: #292929;
+}
+
+header {
+    background: #c90018;
+    color: white;
+    padding: 18px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+    background: white;
+    border-radius: 50%;
+}
+
+.logo h2 {
+    font-size: 17px;
+}
+
+.logo p {
+    font-size: 11px;
+    color: #ffdf54;
+    margin-top: 4px;
+}
+
+.voltar {
+    background: #ffd21a;
+    color: #292929;
+    padding: 11px 17px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+main {
+    max-width: 1250px;
+    margin: auto;
+    padding: 30px 20px;
+}
+
+.titulo {
+    margin-bottom: 25px;
+}
+
+.titulo h1 {
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.titulo p {
+    color: #777;
+    font-size: 14px;
+}
+
+.indicadores {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    border-left: 5px solid #c90018;
+    box-shadow: 0 3px 10px #00000008;
+}
+
+.card p {
+    font-size: 12px;
+    color: #777;
+}
+
+.card strong {
+    display: block;
+    font-size: 27px;
+    margin-top: 12px;
+}
+
+.painel {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 10px #00000008;
+}
+
+.painel h2 {
+    font-size: 18px;
+    margin-bottom: 22px;
+}
+
+.formulario {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.campo label {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    font-size: 13px;
+}
+
+.campo textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.completo {
+    grid-column: 1 / -1;
+}
+
+.botao {
+    background: #c90018;
+    color: white;
+    padding: 13px 22px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.botao:hover {
+    background: #990014;
+}
+
+.tabela {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+th, td {
+    padding: 14px 10px;
+    border-bottom: 1px solid #eee;
+    text-align: left;
+    font-size: 12px;
+}
+
+th {
+    color: #777;
+    background: #fafafa;
+}
+
+.status {
+    background: #fff2cc;
+    color: #936800;
+    padding: 6px 9px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 10px;
+}
+
+.concluido {
+    background: #e3f5e9;
+    color: #16834a;
+}
+
+.aviso {
+    background: #fff8df;
+    border-left: 4px solid #ffd21a;
+    padding: 14px;
+    margin-bottom: 20px;
+    font-size: 12px;
+    color: #715600;
+}
+
+@media(max-width: 800px) {
+    .indicadores {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .formulario {
+        grid-template-columns: 1fr;
+    }
+
+    .completo {
+        grid-column: auto;
+    }
+}
+
+@media(max-width: 500px) {
+    header {
+        padding: 12px;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .indicadores {
+        grid-template-columns: 1fr;
+    }
+
+    main {
+        padding: 20px 12px;
+    }
+
+    .painel {
+        padding: 16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        <img src="https://blog.armazempb.com.br/wp-content/uploads/2022/09/LOGO-ARMAZEM-300x300.png"
+             alt="Armazém Paraíba">
+
+        <div>
+            <h2>ARMAZÉM PARAÍBA</h2>
+            <p>CENTRAL DE ATENDIMENTO</p>
+        </div>
+    </div>
+
+    <a href="painel.html" class="voltar">
+        ← Voltar ao painel
+    </a>
+
+</header>
+
+<main>
+
+    <section class="titulo">
+        <h1>📞 SAC - Central de Atendimento</h1>
+        <p>Gerenciamento e acompanhamento de solicitações.</p>
+    </section>
+
+    <div class="aviso">
+        Os dados apresentados nesta interface são demonstrativos.
+        O armazenamento será implementado posteriormente.
+    </div>
+
+    <section class="indicadores">
+
+        <div class="card">
+            <p>Total de atendimentos</p>
+            <strong>128</strong>
+        </div>
+
+        <div class="card">
+            <p>Em andamento</p>
+            <strong>23</strong>
+        </div>
+
+        <div class="card">
+            <p>Concluídos</p>
+            <strong>94</strong>
+        </div>
+
+        <div class="card">
+            <p>Urgentes</p>
+            <strong>11</strong>
+        </div>
+
+    </section>
+
+    <section class="painel">
+
+        <h2>📝 Registrar novo atendimento</h2>
+
+        <form class="formulario" id="formSAC">
+
+            <div class="campo">
+                <label>Nome do solicitante</label>
+                <input type="text" placeholder="Nome completo" required>
+            </div>
+
+            <div class="campo">
+                <label>E-mail</label>
+                <input type="email" placeholder="E-mail do solicitante">
+            </div>
+
+            <div class="campo">
+                <label>Setor responsável</label>
+                <select required>
+                    <option value="">Selecione o setor</option>
+                    <option>Vendas</option>
+                    <option>Financeiro</option>
+                    <option>Entrega</option>
+                    <option>Estoque</option>
+                    <option>Atendimento</option>
+                    <option>Administrativo</option>
+                    <option>Outros</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label>Tipo de solicitação</label>
+                <select required>
+                    <option value="">Selecione</option>
+                    <option>Reclamação</option>
+                    <option>Informação</option>
+                    <option>Solicitação</option>
+                    <option>Elogio</option>
+                    <option>Problema</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label>Prioridade</label>
+                <select required>
+                    <option>Normal</option>
+                    <option>Alta</option>
+                    <option>Urgente</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label>Responsável pelo atendimento</label>
+                <input type="text" placeholder="Nome do funcionário">
+            </div>
+
+            <div class="campo completo">
+                <label>Descrição do atendimento</label>
+                <textarea placeholder="Descreva detalhadamente a solicitação..." required></textarea>
+            </div>
+
+            <div class="campo completo">
+                <button class="botao" type="submit">
+                    REGISTRAR ATENDIMENTO
+                </button>
+            </div>
+
+        </form>
+
+    </section>
+
+    <section class="painel">
+
+        <h2>📋 Últimos atendimentos</h2>
+
+        <div class="tabela">
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Protocolo</th>
+                        <th>Solicitante</th>
+                        <th>Setor</th>
+                        <th>Prioridade</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>#000128</td>
+                        <td>Exemplo de cadastro</td>
+                        <td>Vendas</td>
+                        <td>Normal</td>
+                        <td><span class="status concluido">Concluído</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>#000127</td>
+                        <td>Exemplo de cadastro</td>
+                        <td>Financeiro</td>
+                        <td>Alta</td>
+                        <td><span class="status">Em andamento</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>#000126</td>
+                        <td>Exemplo de cadastro</td>
+                        <td>Entrega</td>
+                        <td>Urgente</td>
+                        <td><span class="status">Pendente</span></td>
+                    </tr>
+                </tbody>
+
+            </table>
+        </div>
+
+    </section>
+
+</main>
+
+<script>
+document.getElementById("formSAC").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    alert("Interface de demonstração: o atendimento ainda não foi salvo. A função será conectada ao banco de dados posteriormente.");
+
+});
+</script>
+
+</body>
+</html>
