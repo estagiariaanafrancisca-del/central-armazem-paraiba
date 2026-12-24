@@ -1,0 +1,446 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monitoramento | Armazém Paraíba</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f4f4;
+    color: #333;
+}
+
+header {
+    background: #c90018;
+    color: white;
+    padding: 18px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo-area img {
+    width: 55px;
+    height: 55px;
+    background: white;
+    border-radius: 50%;
+    object-fit: contain;
+}
+
+header h1 {
+    font-size: 21px;
+}
+
+header p {
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.voltar {
+    background: #ffd21a;
+    color: #222;
+    padding: 11px 18px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.container {
+    padding: 30px;
+    max-width: 1400px;
+    margin: auto;
+}
+
+.titulo {
+    margin-bottom: 25px;
+}
+
+.titulo h2 {
+    color: #c90018;
+    font-size: 27px;
+}
+
+.titulo p {
+    color: #666;
+    margin-top: 8px;
+}
+
+.indicadores {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    border-left: 5px solid #c90018;
+}
+
+.card.amarelo {
+    border-left-color: #ffd21a;
+}
+
+.card.verde {
+    border-left-color: #168344;
+}
+
+.card.azul {
+    border-left-color: #2476c7;
+}
+
+.card p {
+    color: #666;
+    font-size: 14px;
+}
+
+.numero {
+    font-size: 32px;
+    font-weight: bold;
+    margin-top: 12px;
+    color: #222;
+}
+
+.secao {
+    background: white;
+    padding: 24px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    margin-bottom: 25px;
+}
+
+.secao h3 {
+    color: #c90018;
+    margin-bottom: 20px;
+}
+
+.barra-item {
+    margin-bottom: 20px;
+}
+
+.barra-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.barra-fundo {
+    width: 100%;
+    height: 13px;
+    background: #eee;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.barra {
+    height: 100%;
+    border-radius: 20px;
+}
+
+.vermelha {
+    background: #c90018;
+    width: 70%;
+}
+
+.amarela {
+    background: #ffd21a;
+    width: 45%;
+}
+
+.verde-barra {
+    background: #168344;
+    width: 85%;
+}
+
+.azul-barra {
+    background: #2476c7;
+    width: 30%;
+}
+
+.filtros {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.filtros input,
+.filtros select {
+    padding: 11px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    min-width: 180px;
+}
+
+.tabela {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tabela th,
+.tabela td {
+    padding: 14px;
+    border-bottom: 1px solid #eee;
+    text-align: left;
+    font-size: 14px;
+}
+
+.tabela th {
+    background: #c90018;
+    color: white;
+}
+
+.status {
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    display: inline-block;
+}
+
+.andamento {
+    background: #fff0c2;
+    color: #805900;
+}
+
+.concluido {
+    background: #d7f5df;
+    color: #17652c;
+}
+
+.atrasado {
+    background: #ffdada;
+    color: #a00000;
+}
+
+.legenda {
+    color: #777;
+    font-size: 12px;
+    margin-top: 18px;
+}
+
+footer {
+    text-align: center;
+    padding: 22px;
+    color: #777;
+    font-size: 13px;
+}
+
+@media(max-width: 700px) {
+    .container {
+        padding: 18px;
+    }
+
+    header {
+        padding: 15px;
+    }
+
+    .tabela {
+        min-width: 650px;
+    }
+
+    .tabela-container {
+        overflow-x: auto;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo-area">
+        <img src="https://blog.armazempb.com.br/wp-content/uploads/2022/09/LOGO-ARMAZEM-300x300.png" alt="Logo Armazém Paraíba">
+        <div>
+            <h1>ARMAZÉM PARAÍBA</h1>
+            <p>Sistema Interno</p>
+        </div>
+    </div>
+
+    <a href="painel.html" class="voltar">← Voltar ao painel</a>
+</header>
+
+<main class="container">
+
+    <div class="titulo">
+        <h2>Monitoramento</h2>
+        <p>Acompanhamento geral das solicitações e atividades do sistema.</p>
+    </div>
+
+    <section class="indicadores">
+
+        <div class="card">
+            <p>Total de solicitações</p>
+            <div class="numero">128</div>
+        </div>
+
+        <div class="card amarelo">
+            <p>Em andamento</p>
+            <div class="numero">42</div>
+        </div>
+
+        <div class="card verde">
+            <p>Concluídas</p>
+            <div class="numero">76</div>
+        </div>
+
+        <div class="card azul">
+            <p>Solicitações atrasadas</p>
+            <div class="numero">10</div>
+        </div>
+
+    </section>
+
+    <section class="secao">
+        <h3>Visão geral das atividades</h3>
+
+        <div class="barra-item">
+            <div class="barra-info">
+                <span>Solicitações concluídas</span>
+                <strong>85%</strong>
+            </div>
+            <div class="barra-fundo">
+                <div class="barra verde-barra"></div>
+            </div>
+        </div>
+
+        <div class="barra-item">
+            <div class="barra-info">
+                <span>Solicitações em andamento</span>
+                <strong>70%</strong>
+            </div>
+            <div class="barra-fundo">
+                <div class="barra vermelha"></div>
+            </div>
+        </div>
+
+        <div class="barra-item">
+            <div class="barra-info">
+                <span>Solicitações pendentes</span>
+                <strong>45%</strong>
+            </div>
+            <div class="barra-fundo">
+                <div class="barra amarela"></div>
+            </div>
+        </div>
+
+        <div class="barra-item">
+            <div class="barra-info">
+                <span>Solicitações atrasadas</span>
+                <strong>30%</strong>
+            </div>
+            <div class="barra-fundo">
+                <div class="barra azul-barra"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="secao">
+        <h3>Últimas movimentações</h3>
+
+        <div class="filtros">
+            <input type="text" id="pesquisa" placeholder="Pesquisar solicitação...">
+
+            <select id="filtroStatus">
+                <option value="">Todos os status</option>
+                <option value="Em andamento">Em andamento</option>
+                <option value="Concluído">Concluído</option>
+                <option value="Atrasado">Atrasado</option>
+            </select>
+        </div>
+
+        <div class="tabela-container">
+            <table class="tabela">
+                <thead>
+                    <tr>
+                        <th>Nº</th>
+                        <th>Solicitação</th>
+                        <th>Responsável</th>
+                        <th>Data</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="lista">
+                    <tr>
+                        <td>001</td>
+                        <td>Atendimento ao cliente</td>
+                        <td>Funcionário 01</td>
+                        <td>24/12/2026</td>
+                        <td><span class="status andamento">Em andamento</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>002</td>
+                        <td>Solicitação de suporte</td>
+                        <td>Funcionário 02</td>
+                        <td>23/12/2026</td>
+                        <td><span class="status concluido">Concluído</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>003</td>
+                        <td>Reclamação de cliente</td>
+                        <td>Funcionário 03</td>
+                        <td>22/12/2026</td>
+                        <td><span class="status atrasado">Atrasado</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p class="legenda">Os registros apresentados são exemplos para demonstração da interface.</p>
+    </section>
+
+</main>
+
+<footer>
+    Armazém Paraíba © 2026 - Sistema Interno
+</footer>
+
+<script>
+const pesquisa = document.getElementById("pesquisa");
+const filtroStatus = document.getElementById("filtroStatus");
+const linhas = document.querySelectorAll("#lista tr");
+
+function filtrarTabela() {
+    const texto = pesquisa.value.toLowerCase();
+    const status = filtroStatus.value.toLowerCase();
+
+    linhas.forEach(linha => {
+        const conteudo = linha.innerText.toLowerCase();
+        const correspondeTexto = conteudo.includes(texto);
+        const correspondeStatus = !status || conteudo.includes(status.toLowerCase());
+
+        linha.style.display =
+            correspondeTexto && correspondeStatus ? "" : "none";
+    });
+}
+
+pesquisa.addEventListener("input", filtrarTabela);
+filtroStatus.addEventListener("change", filtrarTabela);
+</script>
+
+</body>
+</html>
