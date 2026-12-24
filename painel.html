@@ -5,117 +5,169 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Painel Principal - Armazém Paraíba</title>
+
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#f4f4f4;color:#292929}
-.layout{display:flex;min-height:100vh}
-.sidebar{width:250px;background:#c90018;color:white;padding:25px 18px}
-.logo{text-align:center;padding-bottom:25px;border-bottom:1px solid #ffffff40}
-.logo img{width:75px;height:75px;object-fit:contain;background:white;border-radius:50%}
-.logo h3{margin-top:10px;font-size:16px}
-.logo p{font-size:11px;color:#ffdf54;margin-top:5px}
-.menu{margin-top:30px}
-.menu button{display:block;width:100%;padding:14px;margin-bottom:8px;background:transparent;border:none;border-radius:8px;color:white;text-align:left;font-size:14px;cursor:pointer}
-.menu button:hover,.menu button.active{background:#ffd21a;color:#292929}
-.main{flex:1;min-width:0}
-.topbar{background:white;padding:20px 30px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 8px #00000008}
-.usuario{font-size:13px;font-weight:bold}
-.conteudo{padding:30px}
-.bem-vindo{margin-bottom:25px}
-.bem-vindo h1{font-size:27px;margin-bottom:9px}
-.bem-vindo p{color:#777;font-size:14px}
-.indicadores{display:grid;grid-template-columns:repeat(4,1fr);gap:17px;margin-bottom:25px}
-.card{background:white;padding:22px;border-radius:12px;box-shadow:0 3px 12px #00000008;border-left:5px solid #c90018}
-.card h4{color:#777;font-size:12px}
-.card strong{display:block;font-size:29px;margin:14px 0 5px}
-.card small{color:#888}
-.area{background:white;padding:23px;border-radius:12px;margin-bottom:22px}
-.area h2{font-size:17px;margin-bottom:20px}
-.atalhos{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.atalho{padding:20px;background:#fff8df;border:1px solid #f5e6aa;border-radius:10px;cursor:pointer;text-align:left}
-.atalho:hover{background:#ffefb5}
-.atalho h3{color:#c90018;margin-bottom:9px;font-size:15px}
-.atalho p{font-size:12px;color:#777;line-height:1.5}
-.avisos{display:grid;gap:12px}
-.aviso{background:#fff8df;border-left:4px solid #ffd21a;padding:15px;border-radius:5px;font-size:13px}
-footer{text-align:center;padding:20px;color:#888;font-size:11px}
-@media(max-width:1000px){.indicadores{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:650px){
-.layout{flex-direction:column}
-.sidebar{width:100%;padding:15px}
-.logo img{width:55px;height:55px}
-.menu{display:flex;overflow-x:auto;margin-top:15px;gap:5px}
-.menu button{white-space:nowrap;width:auto;margin:0}
-.conteudo{padding:20px 15px}
-.indicadores,.atalhos{grid-template-columns:1fr}
-.topbar{padding:15px}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
 }
+
+body {
+    background: #f4f4f4;
+    color: #333;
+}
+
+header {
+    background: #c90018;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+header h1 {
+    margin-bottom: 8px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 20px;
+}
+
+.container h2 {
+    margin-bottom: 10px;
+}
+
+.descricao {
+    color: #777;
+    margin-bottom: 25px;
+}
+
+.menu {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px #00000012;
+    border-left: 5px solid #c90018;
+}
+
+.icone {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    color: #c90018;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.5;
+    min-height: 42px;
+    margin-bottom: 18px;
+}
+
+.card a {
+    display: block;
+    background: #c90018;
+    color: white;
+    text-align: center;
+    padding: 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.card a:hover {
+    background: #a90014;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #888;
+    font-size: 12px;
+}
+
 </style>
 </head>
+
 <body>
-<div class="layout">
-<aside class="sidebar">
-<div class="logo">
-<img src="https://blog.armazempb.com.br/wp-content/uploads/2022/09/LOGO-ARMAZEM-300x300.png" alt="Armazém Paraíba">
-<h3>ARMAZÉM PARAÍBA</h3>
-<p>PAINEL INTERNO</p>
-</div>
-<nav class="menu">
-<button class="active">🏠 Início</button>
-<button onclick="irPara('sac')">📞 SAC</button>
-<button onclick="irPara('monitoramento')">📊 Monitoramento</button>
-<button onclick="irPara('funcionarios')">👥 Funcionários</button>
-<button onclick="irPara('relatorios')">📋 Relatórios</button>
-<button onclick="irPara('administracao')">⚙️ Administração</button>
-</nav>
-</aside>
-<main class="main">
-<header class="topbar">
-<strong>Central de Gestão</strong>
-<div class="usuario">👤 Funcionário</div>
+
+<header>
+    <h1>Armazém Paraíba</h1>
+    <p>Central de Leitura dos Editais</p>
 </header>
-<div class="conteudo">
-<section class="bem-vindo">
-<h1>Olá, seja bem-vindo! 👋</h1>
-<p>Acompanhe as atividades e informações da empresa.</p>
-</section>
-<section class="indicadores">
-<div class="card"><h4>Atendimentos hoje</h4><strong>128</strong><small>Dados demonstrativos</small></div>
-<div class="card"><h4>Solicitações pendentes</h4><strong>23</strong><small>Dados demonstrativos</small></div>
-<div class="card"><h4>Solicitações concluídas</h4><strong>94</strong><small>Dados demonstrativos</small></div>
-<div class="card"><h4>Funcionários ativos</h4><strong>35</strong><small>Dados demonstrativos</small></div>
-</section>
-<section class="area">
-<h2>🚀 Acesso rápido</h2>
-<div class="atalhos">
-<button class="atalho" onclick="irPara('sac')"><h3>📞 SAC</h3><p>Acesse a central de atendimento e as solicitações.</p></button>
-<button class="atalho" onclick="irPara('monitoramento')"><h3>📊 Monitoramento</h3><p>Acompanhe os indicadores e atividades.</p></button>
-<button class="atalho" onclick="irPara('relatorios')"><h3>📋 Relatórios</h3><p>Consulte os demonstrativos do sistema.</p></button>
-<button class="atalho" onclick="irPara('administracao')"><h3>⚙️ Administração</h3><p>Gerencie configurações e acessos do sistema.</p></button>
-</div>
-</section>
-<section class="area">
-<h2>🔔 Avisos internos</h2>
-<div class="avisos">
-<div class="aviso"><strong>Comunicado:</strong> Área de avisos internos preparada para receber comunicados.</div>
-<div class="aviso"><strong>Sistema:</strong> Novos módulos estão em desenvolvimento.</div>
-</div>
-</section>
-</div>
-<footer>Armazém Paraíba © 2026 - Sistema Interno</footer>
+
+<main class="container">
+
+    <h2>Painel Principal</h2>
+    <p class="descricao">
+        Selecione abaixo o módulo que deseja acessar.
+    </p>
+
+    <section class="menu">
+
+        <article class="card">
+            <div class="icone">📚</div>
+            <h3>Fontes de Publicações</h3>
+            <p>Acesse Kurier, Jornal O Dia, Diário Oficial e Cartórios Maranhão.</p>
+            <a href="fontes.html">Acessar fontes</a>
+        </article>
+
+        <article class="card">
+            <div class="icone">🔎</div>
+            <h3>Monitoramento</h3>
+            <p>Acompanhe e cadastre editais e publicações encontrados.</p>
+            <a href="monitoramento.html">Acessar monitoramento</a>
+        </article>
+
+        <article class="card">
+            <div class="icone">📄</div>
+            <h3>Leitura e Revisão</h3>
+            <p>Área destinada à leitura e revisão dos documentos.</p>
+            <a href="sac.html">Acessar leitura</a>
+        </article>
+
+        <article class="card">
+            <div class="icone">📊</div>
+            <h3>Relatórios</h3>
+            <p>Consulte os relatórios e informações do monitoramento.</p>
+            <a href="relatorios.html">Acessar relatórios</a>
+        </article>
+
+        <article class="card">
+            <div class="icone">👥</div>
+            <h3>Funcionários</h3>
+            <p>Área de consulta e cadastro de funcionários.</p>
+            <a href="funcionarios.html">Acessar funcionários</a>
+        </article>
+
+        <article class="card">
+            <div class="icone">⚙️</div>
+            <h3>Administração</h3>
+            <p>Gerencie as opções administrativas do sistema.</p>
+            <a href="administracao.html">Acessar administração</a>
+        </article>
+
+    </section>
+
 </main>
-</div>
-<script>
-function irPara(modulo){
-const paginas={
-sac:"sac.html",
-monitoramento:"monitoramento.html",
-funcionarios:"funcionarios.html",
-relatorios:"relatorios.html",
-administracao:"administracao.html"
-};
-if(paginas[modulo]){window.location.href=paginas[modulo]}
-}
-</script>
+
+<footer>
+    Armazém Paraíba © 2026 - Central de Leitura dos Editais
+</footer>
+
 </body>
 </html>
