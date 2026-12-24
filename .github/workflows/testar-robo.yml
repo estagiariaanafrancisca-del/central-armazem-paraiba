@@ -17,5 +17,12 @@ jobs:
         with:
           python-version: "3.12"
 
+
+      - name: Instalar Playwright
+        run: |
+          pip install playwright
+          playwright install --with-deps chromium
+
       - name: Executar robo
         run: python robo/coletor.py
+
